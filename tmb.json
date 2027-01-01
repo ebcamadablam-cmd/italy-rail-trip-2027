@@ -1,5 +1,47 @@
 [
   {
+    "type": "preparation",
+    "date": "2027-08-16",
+    "weekday": "星期一",
+    "title": "台北 → 杜拜",
+    "route": "23:50 從台北出發，飛往杜拜（TPE → DXB）",
+    "details": "搭乘國際航班前往杜拜，準備轉機前往日內瓦。",
+    "transport": "國際航班；航班號及轉機資訊依電子機票確認。",
+    "distance": "—",
+    "ascent": "—",
+    "descent": "—",
+    "camp": "機上／轉機安排",
+    "trail": ""
+  },
+  {
+    "type": "preparation",
+    "date": "2027-08-17",
+    "weekday": "星期二",
+    "title": "杜拜 → 日內瓦 → Chamonix",
+    "route": "DXB → GVA；13:15 抵達日內瓦後搭車前往 Chamonix",
+    "details": "抵達後前往 Chamonix 旅館辦理入住，購買瓦斯罐及接下來健行所需的行動糧。",
+    "transport": "日內瓦機場搭乘巴士／接駁車前往 Chamonix；依當日抵達時間及訂票安排確認班次。",
+    "distance": "—",
+    "ascent": "—",
+    "descent": "—",
+    "camp": "Chamonix 旅館（名稱待補）",
+    "trail": ""
+  },
+  {
+    "type": "preparation",
+    "date": "2027-08-18",
+    "weekday": "星期三",
+    "title": "Chamonix 補給與行前準備",
+    "route": "Chamonix 市區採買瓦斯罐及行動糧",
+    "details": "健行前最後補給日。確認瓦斯罐規格與爐具相容性、食物份量、裝備及隔日交通。",
+    "transport": "Chamonix 市區步行採買；隔日搭紅色 1 號巴士前往 Les Houches。",
+    "distance": "—",
+    "ascent": "—",
+    "descent": "—",
+    "camp": "Chamonix 旅館（名稱待補）",
+    "trail": ""
+  },
+  {
     "day": 1,
     "date": "2027-08-19",
     "weekday": "星期四",
