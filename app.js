@@ -7,7 +7,7 @@ function dayCategory(d,i){
  const lodgingChange=!!previous&&previous.city!==d.city;
  const excursion=/一日遊|前往\s*(Modena|Sirmione|Brescia|Sulzano|Iseo)|Burano|Torcello|Murano|Sant'Apollinare in Classe/i.test((d.theme||'')+' '+(getSection(d,['今日重點'])?.text||''));
  const intercity=!!transport&&!/無跨城移動/.test(t)&&!/市內步行|市內地鐵|市內交通/.test(t);
- return {train:lodgingChange||excursion||intercity,culture:!!getSection(d,['歷史背景','體驗重點']),food:!!getSection(d,['飲食文化','值得嘗試'])};
+ return {train:lodgingChange||excursion||intercity,culture:d.sections.some(s=>s.label==='歷史背景、藝術與建築特色'),food:d.sections.some(s=>s.label==='值得嘗試'||s.label==='飲食文化')};
 }
 function renderDays(){const q=$('#search').value.toLowerCase();$('#days').innerHTML=data.days.map((d,i)=>({d,i})).filter(({d,i})=>{
  const txt=JSON.stringify(d).toLowerCase();const cat=dayCategory(d,i);
@@ -15,12 +15,25 @@ function renderDays(){const q=$('#search').value.toLowerCase();$('#days').innerH
  }).map(({d,i})=>{
  let excerpt='';
  if(filter==='train')excerpt=getSection(d,['跨城移動與交通','機場交通','交通備選'])?.text||d.theme;
- else if(filter==='culture')excerpt=getSection(d,['歷史背景、藝術與建築特色','體驗重點'])?.text||d.theme;
+ else if(filter==='culture')excerpt=getSection(d,['歷史背景、藝術與建築特色'])?.text||'本日沒有獨立的文化介紹。';
  else if(filter==='food')excerpt=[getSection(d,['值得嘗試'])?.text,getSection(d,['飲食文化'])?.text].filter(Boolean).join(' ');
  else excerpt=d.theme||d.heading;
  return `<button class="day-card" data-day="${i}"><div class="day-top"><span>DAY ${String(i+1).padStart(2,'0')}</span><span>${d.date} · ${d.weekday}</span></div><h3>${d.city} ${d.city_en}</h3><p>${excerpt}</p><span class="tag">${filter==='train'?'交通與移動':filter==='culture'?'文化參觀':filter==='food'?'地方飲食':'查看當日內容'}</span></button>`;
- }).join('')||'<p>找不到符合的行程。</p>';document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>openDay(+b.dataset.day))}
-$('#search').addEventListener('input',renderDays);document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;renderDays()});function openDay(i){let d=data.days[i];$('#modal-content').innerHTML=`<p class="eyebrow">${d.date} · ${d.weekday} · DAY ${String(i+1).padStart(2,'0')}</p><h2>${d.city} ${d.city_en}</h2><p>${d.theme}</p>${d.sections.map(s=>`<div class="detail"><b>${s.label}</b><p>${s.text}</p></div>`).join('')}<div class="detail"><b>提醒</b><p>景點開放時間、交通班次及票價以 2027 年官方公告為準。請於出發前再次確認。</p></div>`;$('#modal').classList.add('open');$('#modal').setAttribute('aria-hidden','false')}$('#close').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};function closeModal(){$('#modal').classList.remove('open');$('#modal').setAttribute('aria-hidden','true')}function renderCulture(){
+ }).join('')||'<p>找不到符合的行程。</p>';document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>openDay(+b.dataset.day,filter))}
+$('#search').addEventListener('input',renderDays);document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;renderDays()});function openDay(i,mode=filter){
+ let d=data.days[i];
+ const allowed={
+  all:null,
+  train:['跨城移動與交通','機場交通','交通備選'],
+  culture:['歷史背景、藝術與建築特色'],
+  food:['值得嘗試','飲食文化']
+ };
+ const selected=allowed[mode]===null?d.sections:d.sections.filter(s=>allowed[mode]?.includes(s.label));
+ const title={all:'當日完整行程',train:'交通與移動',culture:'歷史、藝術與建築',food:'地方飲食文化'}[mode]||'當日行程';
+ const body=selected.length?selected.map(s=>`<div class=\"detail\"><b>${s.label}</b><p>${s.text}</p></div>`).join(''):`<p>原始行程資料沒有提供本日獨立的「${title}」內容。</p>`;
+ $('#modal-content').innerHTML=`<p class=\"eyebrow\">${d.date} · ${d.weekday} · DAY ${String(i+1).padStart(2,'0')}</p><h2>${d.city} ${d.city_en}</h2><p class=\"topic-label\">${title}</p>${body}<div class=\"detail\"><b>提醒</b><p>景點開放時間、交通班次及票價以 2027 年官方公告為準。請於出發前再次確認。</p></div>`;
+ $('#modal').classList.add('open');$('#modal').setAttribute('aria-hidden','false');
+}$('#close').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};function closeModal(){$('#modal').classList.remove('open');$('#modal').setAttribute('aria-hidden','true')}function renderCulture(){
  // 文化頁只讀取明確標示「歷史背景、藝術與建築特色」的段落。
  // 不使用體驗重點、今日重點、飲食文化或交通段落作為備援內容。
  const cities=new Map();
@@ -70,7 +83,7 @@ function renderFood(){
   const culture=v.culture.length?v.culture.map(x=>`<p>${x}</p>`).join(''):'<p>原行程未提供飲食文化介紹。</p>';
   return `<article class="food-card"><h3>${name} <small>${v.en}</small></h3><section class="food-card-section"><b>代表料理</b>${food}</section><section class="food-card-section"><b>飲食文化</b>${culture}</section><a href="#itinerary" data-day="${v.days[0]}">查看對應行程</a></article>`;
  }).join('')||'<p>目前行程資料沒有可顯示的飲食文化內容。</p>';
- document.querySelectorAll('#food-list [data-day]').forEach(b=>b.onclick=e=>{e.preventDefault();openDay(+b.dataset.day)});
+ document.querySelectorAll('#food-list [data-day]').forEach(b=>b.onclick=e=>{e.preventDefault();openDay(+b.dataset.day,'food')});
 }
 
 function renderMap(){
