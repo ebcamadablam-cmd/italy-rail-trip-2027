@@ -8,7 +8,18 @@ function renderDays(){const q=$('#search').value.toLowerCase();$('#days').innerH
 $('#search').addEventListener('input',renderDays);
 function openDay(i){
  let d=data.days[i];
- const body=d.sections.length?d.sections.map(s=>`<div class="detail"><b>${s.label}</b><p>${s.text}</p></div>`).join(''):'<p>目前沒有當日詳細內容。</p>';
+ const section=(...labels)=>d.sections.find(s=>labels.includes(s.label));
+ const card=(label,text)=>text?`<div class="detail"><b>${label}</b><p>${text}</p></div>`:'';
+ const planned=section('今日重點');
+ const history=section('歷史背景、藝術與建築特色');
+ const experience=section('體驗重點');
+ const observation=section('城市觀察線索');
+ const food=section('飲食文化');
+ const dishes=section('值得嘗試');
+ const other=d.sections.filter(s=>!['今日重點','歷史背景、藝術與建築特色','體驗重點','城市觀察線索','飲食文化','值得嘗試','跨城移動與交通','機場交通'].includes(s.label));
+ const mergedExperience=[experience?.text,observation?.text].filter(Boolean).join(' ');
+ const body=[card('預定行程',planned?.text),card('歷史背景、藝術與建築特色',history?.text),card('行程體驗與城市觀察',mergedExperience),card('飲食文化',food?.text),card('值得嘗試',dishes?.text),...other.map(s=>card(s.label,s.text))].filter(Boolean).join('')||'<p>目前沒有當日詳細內容。</p>';
+ const movementSection=section('跨城移動與交通','機場交通');
  const hours=openingInfo[i]||[];
  const hoursHtml=`<section class="detail opening-hours"><b>當日景點官方開放時間</b>${hours.length?hours.map(h=>`<p><strong>${h.name}</strong><br>${h.hours}<br>${h.url?`<a href="${h.url}" target="_blank" rel="noopener">官方開放時間／票務公告</a>`:''}</p>`).join(''):'<p>本日行程以戶外街區、廣場或自然景觀為主，沒有需要依固定入場時段安排的付費景點。</p>'}<p class="hours-note">以上為目前可查的常態資訊；2027 年 9 月個別日期的特別開放、活動封閉及預約時段仍可能調整，請以官方日曆為準。</p></section>`;
  const movementPlans={
@@ -31,8 +42,8 @@ function openDay(i){
   25:{mode:'Malpensa Express（首選）',why:'返程航班從 MXP T1 起飛，建議由 Milano Centrale 搭 Malpensa Express 直達 T1，避免公路交通不確定性。以航班起飛前約 3 小時抵達機場為目標，另留市區到車站的緩衝。',from:'Milano Centrale',to:'Milano Malpensa Airport Terminal 1',links:[['Malpensa Express 官方時刻與購票','https://www.malpensaexpress.it/en/'],['Trenord 官方查詢／訂票','https://www.trenord.it/en/tickets/']]}
  };
  const plan=movementPlans[i];
- const trainHtml=plan?`<section class="detail movement-plan"><b>建議移動方式：${plan.mode}</b><p>${plan.why}</p><p><strong>上車地點：</strong>${plan.from}</p><p><strong>下車地點：</strong>${plan.to}</p><p><strong>建議搭乘流程：</strong>${plan.steps||'依官方查詢結果選擇直達或轉乘較少的班次。'}</p><p><strong>官方查詢／訂票：</strong></p><ul>${plan.links.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')}</ul>${plan.caution?`<p><strong>特別注意：</strong>${plan.caution}</p>`:''}<p class="hours-note">目前提供的是路線規劃與官方訂票入口，不代表 2027/9 班次已開放預訂。實際車次、月台、轉乘站及公車／船班停靠站，請以出發日官方查詢結果為準。</p></section>`:'';
- $('#modal-content').innerHTML=`<p class=\"eyebrow\">${d.date} · ${d.weekday} · DAY ${String(i+1).padStart(2,'0')}</p><h2>${d.city} ${d.city_en}</h2>${body}${plan?trainHtml:''}${hoursHtml}`;
+ const trainHtml=(plan||movementSection)?`<section class="detail movement-plan"><b>移動與交通安排</b>${movementSection?.text?`<p>${movementSection.text}</p>`:''}${plan?`<p><strong>建議移動方式：</strong>${plan.mode}</p><p>${plan.why}</p><p><strong>上車地點：</strong>${plan.from}</p><p><strong>下車地點：</strong>${plan.to}</p><p><strong>建議搭乘流程：</strong>${plan.steps||'依官方查詢結果選擇直達或轉乘較少的班次。'}</p><p><strong>官方查詢／訂票：</strong></p><ul>${plan.links.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')}</ul>${plan.caution?`<p><strong>特別注意：</strong>${plan.caution}</p>`:''}<p class="hours-note">目前提供的是路線規劃與官方訂票入口，不代表 2027/9 班次已開放預訂。實際車次、月台、轉乘站及公車／船班停靠站，請以出發日官方查詢結果為準。</p>`:''}</section>`:'';
+ $('#modal-content').innerHTML=`<p class=\"eyebrow\">${d.date} · ${d.weekday} · DAY ${String(i+1).padStart(2,'0')}</p><h2>${d.city} ${d.city_en}</h2>${body}${trainHtml}${hoursHtml}`;
  $('#modal').classList.add('open');$('#modal').setAttribute('aria-hidden','false');
 }$('#close').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};function closeModal(){$('#modal').classList.remove('open');$('#modal').setAttribute('aria-hidden','true')}
 // 官方景點開放時間：依行程每日景點整理。時段以官方目前公布常態資訊為準，出發日期的特別公告以連結日曆為準。
