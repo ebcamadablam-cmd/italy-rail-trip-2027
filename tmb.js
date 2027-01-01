@@ -201,7 +201,11 @@ fetch('tmb.json').then(r => r.json()).then(data => {
 });
 
 function renderPrep(items) {
-  prepList.innerHTML = items.map(d => `<button class="day prep-day" data-date="${d.date}"><div class="day-top"><span>行前準備</span><span>${d.date} · ${d.weekday}</span></div><h3>${d.title}</h3><p>${d.details}</p><p>${d.transport}</p></button>`).join('');
+  prepList.innerHTML = items.map(d => {
+    const a = d.arrivalOptions;
+    const arrival = a ? `<div class="prep-arrival"><h4>日內瓦機場至 Chamonix</h4><p><strong>首選：直達定期巴士</strong><br>${a.bus}</p><p><strong>抵達後與住宿</strong><br>${a.local}</p><p><strong>隔日準備</strong><br>${a.stay}</p><p class="prep-links"><a href="https://www.flixbus.com/" target="_blank" rel="noopener">FlixBus 訂票</a>　<a href="https://en.chamonix.com/plan-my-stay/usual-information-services/how-to-get-here" target="_blank" rel="noopener">Chamonix 官方交通資訊</a></p><p class="notice">GVA–Chamonix 巴士走 A40，不經白朗峰隧道；隧道封閉不影響此段交通。2027 班次與票價待公布。</p></div>` : '';
+    return `<article class="day prep-day"><div class="day-top"><span>出發與行前準備</span><span>${d.date} · ${d.weekday}</span></div><h3>${d.title}</h3><p>${d.details}</p><p>${d.transport}</p>${arrival}</article>`;
+  }).join('');
 }
 
 function render(items) {

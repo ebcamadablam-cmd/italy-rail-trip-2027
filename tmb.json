@@ -19,8 +19,8 @@
     "weekday": "星期二",
     "title": "杜拜 → 日內瓦 → Chamonix（住宿）",
     "route": "DXB → GVA；13:15 抵達日內瓦機場，搭直達巴士前往 Chamonix，入住 Chamonix",
-    "details": "13:15 抵達日內瓦機場（GVA）後，優先搭乘機場直達定期巴士前往 Chamonix。巴士走法國 A40／阿爾維山谷方向，不經白朗峰隧道；車程依班次及路況約 1 小時 20 分鐘起。抵達後入住 Chamonix。火車作為備案：GVA 機場 → Genève-Cornavin → Léman Express L3 → Saint-Gervais-Le Fayet → Mont-Blanc Express → Chamonix，參考全程約 2 小時 40 分鐘。",
-    "transport": "首選：FlixBus 等定期直達巴士，GVA → Chamonix；參考單程 €20 起，實際班次、價格及行李規定依 2027 訂票資料確認。備案：火車經 Genève-Cornavin、Saint-Gervais-Le Fayet 轉乘至 Chamonix。此段 GVA–Chamonix 巴士不經白朗峰隧道，隧道封閉不影響此路線。",
+    "details": "13:15 抵達日內瓦機場（GVA）後，搭乘機場直達定期巴士前往 Chamonix。巴士走法國 A40／阿爾維山谷方向，不經白朗峰隧道；車程依班次及路況約 1 小時 20 分鐘起。抵達後入住 Chamonix。",
+    "transport": "唯一規劃方案：FlixBus 等定期直達巴士，GVA → Chamonix；參考單程 €20 起，實際班次、價格及行李規定依 2027 訂票資料確認。此段巴士不經白朗峰隧道，隧道封閉不影響此路線。",
     "distance": "—",
     "ascent": "—",
     "descent": "—",
@@ -28,7 +28,6 @@
     "trail": "",
     "arrivalOptions": {
       "bus": "首選：日內瓦機場搭定期直達巴士前往 Chamonix。FlixBus 等營運商提供服務；參考車程約 1 小時 20 分鐘起，參考票價約 €20 起。2027/8/17 實際班次、價格及行李規定待查。路線經法國 A40／阿爾維山谷，不經白朗峰隧道。",
-      "train": "備案：GVA 機場 → Genève-Cornavin → Léman Express L3 → Saint-Gervais-Le Fayet → Mont-Blanc Express → Chamonix。Chamonix 觀光局參考全程約 2 小時 40 分鐘；2026 夏季 Mont-Blanc Express 約每小時一班，2027 時刻表待公布。",
       "local": "8/17 抵達後直接在 Chamonix 住宿，不需要再轉往 Les Houches。8/19 Day 1 早上再由 Chamonix 搭紅色 1 號巴士前往 Les Houches。",
       "stay": "8/17、8/18 兩晚預計住宿 Chamonix。8/18 在 Chamonix 市區採買高山瓦斯罐及行動糧、檢查裝備。住宿提供的 carte d’hôte 自 2026 年起不再代表巴士免費，主要提供較優惠的巴士套票，以及 Servoz 至 Vallorcine 區間免費火車；免費火車優惠預計於 2027/5/1 結束，夏季應預算購買火車票。"
     }
