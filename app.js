@@ -170,13 +170,15 @@ function renderMap(){
 }
 
 
-// Bologna restaurant collection: data is kept separately in restaurants.json.
+// City restaurant collection: data is kept separately in restaurants.json.
 let restaurantData=[];
 fetch('restaurants.json').then(r=>{if(!r.ok)throw new Error('restaurants.json unavailable');return r.json()}).then(items=>{restaurantData=items;renderRestaurants()}).catch(()=>{$('#restaurant-list').innerHTML='<p>餐廳資料暫時無法載入，請重新整理頁面。</p>'});
 function renderRestaurants(){
  const chosen=$('#restaurant-filter')?.value||'all';
- const items=restaurantData.filter(r=>chosen==='all'||r.category===chosen);
+ const city=$('#restaurant-city')?.value||'all';
+ const items=restaurantData.filter(r=>(chosen==='all'||r.category===chosen)&&(city==='all'||r.city===city));
  $('#restaurant-count').textContent=`顯示 ${items.length} / ${restaurantData.length} 家餐廳`;
  $('#restaurant-list').innerHTML=items.map(r=>`<article class="restaurant-card"><div class="restaurant-card-top"><span>${r.type}</span><span>${r.price}</span></div><h3>${r.name}</h3><p class="restaurant-rating">Google Maps ${r.rating} / 5（${r.reviews} 則評論）</p><p>${r.note}</p><p class="restaurant-address">${r.address}</p><a href="${r.url}" target="_blank" rel="noopener">在 Google Maps 開啟</a></article>`).join('');
 }
 $('#restaurant-filter')?.addEventListener('change',renderRestaurants);
+$('#restaurant-city')?.addEventListener('change',renderRestaurants);

@@ -8,7 +8,8 @@
     "price": "€1–10",
     "address": "Via S. Vitale, 62b, 40125 Bologna BO, 義大利",
     "note": "以 Crescentina 炸麵餅為主的外帶小吃店，可留意傳統與創意夾餡。",
-    "url": "https://maps.app.goo.gl/tgnt6KwYJeBgsdj46"
+    "url": "https://maps.app.goo.gl/tgnt6KwYJeBgsdj46",
+    "city": "Bologna"
   },
   {
     "name": "Gusto Chengdu",
@@ -19,7 +20,8 @@
     "price": "€20–30",
     "address": "V. de' Giudei, 6f, 40126 Bologna BO, 義大利",
     "note": "四川家常料理，適合想換換口味或多人分享的一餐。",
-    "url": "https://maps.app.goo.gl/hCYHLU6uQ7NZv5fE8"
+    "url": "https://maps.app.goo.gl/hCYHLU6uQ7NZv5fE8",
+    "city": "Bologna"
   },
   {
     "name": "Mò Mortadella Lab",
@@ -30,7 +32,8 @@
     "price": "€1–10",
     "address": "Via Volturno, 7/a, 40121 Bologna BO, 義大利",
     "note": "以 Bologna Mortadella 為主角的三明治，適合快速午餐。",
-    "url": "https://maps.app.goo.gl/ZUZW57oLFtDmj7XS8"
+    "url": "https://maps.app.goo.gl/ZUZW57oLFtDmj7XS8",
+    "city": "Bologna"
   },
   {
     "name": "Ragù",
@@ -41,7 +44,8 @@
     "price": "€10–20",
     "address": "Via Goito, 9b, 40126 Bologna BO, 義大利",
     "note": "可優先留意店名所指的肉醬料理與義大利麵。",
-    "url": "https://maps.app.goo.gl/9CtenVEVahpX14ou7"
+    "url": "https://maps.app.goo.gl/9CtenVEVahpX14ou7",
+    "city": "Bologna"
   },
   {
     "name": "Pasta Fresca Naldi",
@@ -52,7 +56,8 @@
     "price": "€10–20",
     "address": "Via del Pratello, 69/c, 40122 Bologna BO, 義大利",
     "note": "手工新鮮義大利麵店，適合安排一餐品嘗地方麵食。",
-    "url": "https://maps.app.goo.gl/2r6dcDFUKWVekMaeA"
+    "url": "https://maps.app.goo.gl/2r6dcDFUKWVekMaeA",
+    "city": "Bologna"
   },
   {
     "name": "Osteria Al 15",
@@ -63,7 +68,8 @@
     "price": "€20–30",
     "address": "Via Mirasole, 13, 40124 Bologna BO, 義大利",
     "note": "傳統餐館型態，適合安排坐下來吃的一頓晚餐；截圖顯示僅內用。",
-    "url": "https://maps.app.goo.gl/xTkEkcUiwiFwkCbUA"
+    "url": "https://maps.app.goo.gl/xTkEkcUiwiFwkCbUA",
+    "city": "Bologna"
   },
   {
     "name": "Cremeria D'Azeglio",
@@ -74,7 +80,8 @@
     "price": "截圖未顯示",
     "address": "Via d'Azeglio, 75c, 40123 Bologna BO, 義大利",
     "note": "冰淇淋店，可作為散步途中甜點；價格以現場菜單為準。",
-    "url": "https://maps.app.goo.gl/PTVo3UtvmiJH5sYB8"
+    "url": "https://maps.app.goo.gl/PTVo3UtvmiJH5sYB8",
+    "city": "Bologna"
   },
   {
     "name": "Ca' Pelletti Bologna Altabella",
@@ -85,6 +92,31 @@
     "price": "€10–20",
     "address": "Via Altabella, 15c, 40125 Bologna BO, 義大利",
     "note": "可留意 Cappelletti、Lasagne、Tagliatelle 等地方麵食與 Romagna 風味。",
-    "url": "https://maps.app.goo.gl/f7XYJxAdzahrzEHF8"
+    "url": "https://maps.app.goo.gl/f7XYJxAdzahrzEHF8",
+    "city": "Bologna"
+  },
+  {
+    "city": "Milan",
+    "name": "Tender",
+    "category": "other",
+    "type": "雞尾酒酒吧／雞肉料理",
+    "rating": "4.2",
+    "reviews": "1,438",
+    "price": "€10–20",
+    "address": "Piazza Morbegno, 20127 Milano MI, 義大利",
+    "note": "依 Google Maps 截圖分類為雞尾酒酒吧；可作為米蘭晚間小酌與簡餐選項。截圖顯示 17:00 開始營業，元旦等節日時間可能不同。",
+    "url": "https://www.google.com/maps/search/?api=1&query=Tender%2C+Piazza+Morbegno%2C+Milano"
+  },
+  {
+    "city": "Milan",
+    "name": "La Hora Feliz",
+    "category": "other",
+    "type": "酒吧／自助 aperitivo",
+    "rating": "4.2",
+    "reviews": "3,869",
+    "price": "€10–20",
+    "address": "Via S. Vito, 5, 20123 Milano MI, 義大利",
+    "note": "平實的當地聚會場所，截圖描述為有街邊餐桌、以歡樂時段雞尾酒和自助酒吧小吃聞名。截圖顯示 17:00 開始營業。",
+    "url": "https://www.google.com/maps/search/?api=1&query=La+Hora+Feliz%2C+Via+San+Vito+5%2C+Milano"
   }
 ]
