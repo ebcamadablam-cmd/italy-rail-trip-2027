@@ -1,12 +1,18 @@
-TMB 第一版更新包
+TMB 2027 GitHub Pages update
 
-將以下 5 個檔案上傳到 GitHub Pages 專案根目錄並覆蓋／新增：
-- index.html（覆蓋：新增 TMB 導覽入口）
-- tmb.html（新增）
-- tmb.css（新增）
-- tmb.js（新增）
-- tmb.json（新增）
+Upload these six files to the repository root and replace files with the same names:
+index.html
+tmb.html
+tmb.css
+tmb.js
+tmb.json
+README.txt
 
-保留既有 app.js、style.css、data.json、restaurants.json 不變。
+Changes:
+- Added Google Maps search links for each listed campsite / accommodation option from Day 1 to Day 10.
+- Added a dedicated TMB camping rules section covering France, Italy and Switzerland.
+- Marked the French June 1–September 30, 2027 route-wide wild-camping ban as a planned change requiring official confirmation.
+- Kept the user's 2026 rule notes distinct from the planned 2027 change.
 
-目前依使用者提供的 2027 TMB Markdown 表格製作第一版。距離、D+、D- 未填的日期會標示未提供，不會自行估算。交通班次、營地營業日、價格及法國 2027 露營規定仍需出發前向官方確認。
+Google Maps links use Google Maps search URLs for named places where no existing short link was supplied. Confirm the exact pin and campsite operating status before travel.
+Camping regulations and fines are reproduced from the user's supplied notes and have not been independently verified in this update.

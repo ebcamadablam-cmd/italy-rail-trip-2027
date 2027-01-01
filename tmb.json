@@ -51,12 +51,17 @@
     "descent": "1,300 m",
     "saved": "Bellevue 纜車約省 8 km；票價資料表記載 €19，2027 票價待確認",
     "camp": "Camping Le Pontet",
-    "campUrl": "https://maps.app.goo.gl/W5ZE8ortgaixcu9W8",
     "food": "有餐飲、簡餐及基本食品；早餐麵包與糕點可提前一天訂購。",
     "foodUrl": "https://en.campinglepontet.fr/camping/bookings-summer-camping-les-contamines-montjoie?utm_source=chatgpt.com",
     "facilities": "可熱水淋浴；洗衣機 6 kg €7.50、16 kg €16，烘衣另收費；付款以現場公告為準。",
     "trail": "https://www.alltrails.com/explore/trail/france/haute-savoie/les-houches-to-les-contamines-via-refuge-de-miage?sh=true",
-    "transport": "Chamonix 搭紅色 1 號巴士前往 Les Houches，再步行至 Bellevue 纜車站。"
+    "transport": "Chamonix 搭紅色 1 號巴士前往 Les Houches，再步行至 Bellevue 纜車站。",
+    "campLinks": [
+      {
+        "label": "Camping Le Pontet",
+        "url": "https://maps.app.goo.gl/W5ZE8ortgaixcu9W8"
+      }
+    ]
   },
   {
     "day": 2,
@@ -68,11 +73,16 @@
     "descent": "937 m",
     "saved": "原表未列交通縮短方案",
     "camp": "Bivouac des Chapieux",
-    "campUrl": "https://maps.app.goo.gl/U36CSvYmoJCMZXqj6",
     "food": "附近有餐廳、披薩店及小型雜貨店。",
     "facilities": "營地廁所及溪流可簡易清潔；附近 Auberge de la Nova 等設施可能提供付費淋浴，表內近期旅客回報約 €5，需現場確認。",
     "trail": "https://www.alltrails.com/explore/trail/france/haute-savoie/tour-du-mont-blanc-etape-2-les-contamines-les-chapieux?u=m&sh=0591xp",
-    "transport": "當日主線以步行為主。Les Chapieux 往 Ville des Glaciers／Les Mottets 等接駁服務需另查季節班次。"
+    "transport": "當日主線以步行為主。Les Chapieux 往 Ville des Glaciers／Les Mottets 等接駁服務需另查季節班次。",
+    "campLinks": [
+      {
+        "label": "Bivouac des Chapieux",
+        "url": "https://maps.app.goo.gl/U36CSvYmoJCMZXqj6"
+      }
+    ]
   },
   {
     "day": 3,
@@ -84,11 +94,24 @@
     "descent": "960 m",
     "saved": "可搭 07:45 頭班車至 La Ville des Glaciers，甚至 Refuge des Mottets 再開始步行，約少走 6 km；班次待核實。",
     "camp": "Val Veny：Camping Aiguille Noire、Camping Hobo、Campeggio Monte Bianco 等正式營地",
-    "campUrl": "https://maps.app.goo.gl/87F5XxfT76shNkMv9",
     "food": "營地區域有餐廳、酒吧、小型雜貨店；部分提供麵包及早餐預訂。",
     "facilities": "原表記載熱水淋浴免費；公共交誼空間、遮棚休息區及廚房設施依各營地而異；有投幣洗衣及烘衣服務。",
     "trail": "https://www.alltrails.com/explore/trail/france/savoie/tour-du-mont-blanc-les-chappieux-la-visaille-variante-etape-3-4?u=m&sh=0591xp",
-    "transport": "La Visaille 可搭 931 巴士往 Courmayeur；Val Veny 營地需再確認往返市區的季節接駁。"
+    "transport": "La Visaille 可搭 931 巴士往 Courmayeur；Val Veny 營地需再確認往返市區的季節接駁。",
+    "campLinks": [
+      {
+        "label": "Camping Aiguille Noire",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping+Aiguille+Noire+Val+Veny+Courmayeur"
+      },
+      {
+        "label": "Camping Hobo",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping+Hobo+Val+Veny+Courmayeur"
+      },
+      {
+        "label": "Campeggio Monte Bianco",
+        "url": "https://www.google.com/maps/search/?api=1&query=Campeggio+Monte+Bianco+Val+Veny+Courmayeur"
+      }
+    ]
   },
   {
     "day": 4,
@@ -100,11 +123,24 @@
     "descent": "未定",
     "saved": "可搭 931 免費巴士至 Courmayeur 採買；2027 班次待公布。",
     "camp": "Val Veny：Camping Aiguille Noire、Camping Hobo、Campeggio Monte Bianco 等",
-    "campUrl": "https://maps.app.goo.gl/87F5XxfT76shNkMv9",
     "food": "酒吧、輕食及小型食品店；完整晚餐供應情況未確認。",
     "facilities": "原表記載免費熱水淋浴；公共廚房是否開放帳篷客使用待確認；投幣洗衣及烘衣。",
     "trail": "",
-    "transport": "931 巴士往返 Courmayeur，請以 2027 年營運公告確認。"
+    "transport": "931 巴士往返 Courmayeur，請以 2027 年營運公告確認。",
+    "campLinks": [
+      {
+        "label": "Camping Aiguille Noire",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping+Aiguille+Noire+Val+Veny+Courmayeur"
+      },
+      {
+        "label": "Camping Hobo",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping+Hobo+Val+Veny+Courmayeur"
+      },
+      {
+        "label": "Campeggio Monte Bianco",
+        "url": "https://www.google.com/maps/search/?api=1&query=Campeggio+Monte+Bianco+Val+Veny+Courmayeur"
+      }
+    ]
   },
   {
     "day": 5,
@@ -116,11 +152,16 @@
     "descent": "455 m",
     "saved": "可搭 931 巴士至 Courmayeur 後開始步行，避免從 Val Veny 營地額外走回市區。",
     "camp": "Camping Grandes Jorasses",
-    "campUrl": "",
     "food": "酒吧及披薩店；披薩可晚間外帶，另有迷你商店及新鮮麵包（星期日除外，依原表）。",
     "facilities": "住宿含熱水淋浴；公共烤肉爐及有頂棚桌椅區；未確認有室內公共廚房；投幣洗衣、烘衣。",
     "trail": "https://www.alltrails.com/explore/trail/italy/aosta-valley/courmayeur-rifugio-giorgio-bertone-planpincieux?u=m&sh=0591xp",
-    "transport": "從 Val Veny 搭 931 巴士至 Courmayeur，再步行上 Bertone。"
+    "transport": "從 Val Veny 搭 931 巴士至 Courmayeur，再步行上 Bertone。",
+    "campLinks": [
+      {
+        "label": "Camping Grandes Jorasses",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping+Grandes+Jorasses+Planpincieux+Courmayeur"
+      }
+    ]
   },
   {
     "day": 6,
@@ -132,11 +173,16 @@
     "descent": "435 m",
     "saved": "Bivio Rifugio Bonatti 可搭 924 巴士回營地；班次待確認。",
     "camp": "Camping Grandes Jorasses",
-    "campUrl": "",
     "food": "酒吧、披薩、迷你商店及麵包（星期日除外，依原表）。",
     "facilities": "熱水淋浴；公共烤肉爐及有頂棚桌椅區；投幣洗衣及烘衣。",
     "trail": "https://www.alltrails.com/explore/trail/italy/aosta-valley/sentiero-balcone-della-val-ferret?u=m&sh=0591xp",
-    "transport": "924 巴士由 Bivio Rifugio Bonatti 返回營地，需核對停靠站與當日班次。"
+    "transport": "924 巴士由 Bivio Rifugio Bonatti 返回營地，需核對停靠站與當日班次。",
+    "campLinks": [
+      {
+        "label": "Camping Grandes Jorasses",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping+Grandes+Jorasses+Planpincieux+Courmayeur"
+      }
+    ]
   },
   {
     "day": 7,
@@ -148,11 +194,16 @@
     "descent": "1,334 m",
     "saved": "搭 924 巴士至 Bivio Rifugio Bonatti 起步，減少營地至路線起點的步行。",
     "camp": "Camping des Glaciers",
-    "campUrl": "",
     "food": "營地小型商店，早上販售新鮮麵包；完整餐廳在營地外約 500 m。",
     "facilities": "免費熱水淋浴及洗碗熱水；休息室、野餐區、烤肉區及烹飪設施；洗衣機及烘衣機。",
     "trail": "https://www.alltrails.com/explore/trail/italy/aosta-valley/tour-del-monte-bianco-tappa-6-rifugio-bonatti-la-fouly?u=m&sh=0591xp",
-    "transport": "924 巴士前往 Bivio Rifugio Bonatti；請確認 2027 夏季路線及班次。"
+    "transport": "924 巴士前往 Bivio Rifugio Bonatti；請確認 2027 夏季路線及班次。",
+    "campLinks": [
+      {
+        "label": "Camping des Glaciers",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping+des+Glaciers+La+Fouly+Switzerland"
+      }
+    ]
   },
   {
     "day": 8,
@@ -164,11 +215,20 @@
     "descent": "635 m",
     "saved": "可搭 272 巴士至 Orsières gare，轉 271 前往 Champex-Lac。",
     "camp": "Camping Les Rocailles（需確認營業日期）；Relais d’Arpette 一帶可作住宿備選",
-    "campUrl": "",
     "food": "有飲料吧、簡餐及有頂棚露台；另有披薩等餐飲選項，完整晚餐供應待確認。",
     "facilities": "熱水淋浴；洗衣機及烘衣機。原表記載住宿先到先得，無一般短期預約。",
     "trail": "https://www.alltrails.com/explore/trail/switzerland/valais/tour-du-mont-blanc-etape-7-la-fouly-champex-le-lac?u=m&sh=0591xp",
-    "transport": "La Fouly 搭 272 至 Orsières gare，轉 271 至 Champex-Lac。"
+    "transport": "La Fouly 搭 272 至 Orsières gare，轉 271 至 Champex-Lac。",
+    "campLinks": [
+      {
+        "label": "Camping Les Rocailles",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping+Les+Rocailles+Champex-Lac+Switzerland"
+      },
+      {
+        "label": "Relais d’Arpette",
+        "url": "https://www.google.com/maps/search/?api=1&query=Relais+d%27Arpette+Champex-Lac+Switzerland"
+      }
+    ]
   },
   {
     "day": 9,
@@ -180,11 +240,20 @@
     "descent": "969 m",
     "saved": "原表未列交通縮短方案。",
     "camp": "Camping／Bivouac du Peuty",
-    "campUrl": "",
     "food": "鄰近 Refuge Le Peuty 有餐廳、晚餐、早餐及外帶午餐；部分餐點需預訂及另付費。",
     "facilities": "淋浴時段 16:00–19:00，投幣約 CHF 1.50／1.5 分鐘；遮棚壁爐空間；營地先到先得、不可預約；廁所數量有限，商店營業時間有限。",
     "trail": "https://www.alltrails.com/explore/trail/switzerland/valais/tour-du-mont-blanc-etappe-8-champex-lac-trient-uber-arpette?u=m&sh=0591xp",
-    "transport": "本日以步行為主；抵達 Trient 後留意營地有限設施與補給。"
+    "transport": "本日以步行為主；抵達 Trient 後留意營地有限設施與補給。",
+    "campLinks": [
+      {
+        "label": "Camping du Peuty",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping+du+Peuty+Trient+Switzerland"
+      },
+      {
+        "label": "Col de la Forclaz",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping+Col+de+la+Forclaz+Trient+Switzerland"
+      }
+    ]
   },
   {
     "day": 10,
@@ -196,11 +265,24 @@
     "descent": "1,058 m",
     "saved": "原表未列交通縮短方案。",
     "camp": "首選 Gîte-Refuge Le Moulin；備選 Auberge La Boërne；亦可考慮 Camping du Glacier d’Argentière（需步行或搭一站火車）。",
-    "campUrl": "",
     "food": "住宿有餐廳及酒吧。",
     "facilities": "原表記載免費熱水淋浴、公共休息室、遮棚野餐區、共用冰箱與冷凍庫；洗衣及烘衣資訊需再確認。",
     "trail": "https://www.alltrails.com/explore/trail/switzerland/valais/tour-du-mont-blanc-etape-9-trient-montroc-tre-les-champ?u=m&sh=0591xp",
-    "transport": "抵達 Montroc 後可搭火車／巴士前往住宿點；確認住宿位置及末班車。"
+    "transport": "抵達 Montroc 後可搭火車／巴士前往住宿點；確認住宿位置及末班車。",
+    "campLinks": [
+      {
+        "label": "Gîte-Refuge Le Moulin",
+        "url": "https://www.google.com/maps/search/?api=1&query=Gite+Refuge+Le+Moulin+Montroc+France"
+      },
+      {
+        "label": "Auberge La Boërne",
+        "url": "https://www.google.com/maps/search/?api=1&query=Auberge+La+Boerne+Montroc+France"
+      },
+      {
+        "label": "Camping du Glacier d’Argentière",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping+du+Glacier+d%27Argentiere+France"
+      }
+    ]
   },
   {
     "day": 11,
