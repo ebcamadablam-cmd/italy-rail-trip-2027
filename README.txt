@@ -20,3 +20,6 @@ Camping regulations and fines are reproduced from the user's supplied notes and 
 本版補入 2027/8/17 GVA 至 Chamonix 的機場直達定期巴士，以及 Chamonix 至 Les Houches 接駁與 carte d’hôte 變更說明。2026 班次與價格為參考，2027 需重新確認。
 
 本次補正：8/17 當晚住宿確認為 Chamonix；移除共乘接駁與私人接送，只保留 GVA 至 Chamonix 直達定期巴士，已移除火車備案。明確註明 GVA–Chamonix 巴士走 A40／阿爾維山谷，不經白朗峰隧道；8/18 在 Chamonix 採買瓦斯罐與行動糧，8/19 再搭 1 號巴士前往 Les Houches。
+
+
+本次修正：移除獨立的「8/17 日內瓦機場至 Chamonix 交通」區塊及其導覽連結；交通、住宿與採買資訊只保留在「出發與行前準備」的 8/17／8/18 行程卡片中。
