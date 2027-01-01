@@ -29,3 +29,4 @@ GitHub Pages 是公開網站，發布前請勿放入護照、訂位代碼、住�
 ## 注意
 
 交通時間、票價、營運班次、景點開放時間及預約規則均須在出發前依官方資訊更新。本網站目前是可操作的第一版導覽原型，不代表已完成逐站實時班次核對。
+\n\nTopic modal fix: selecting Culture, Food, or Transport in the day-by-day filters now opens only sections belonging to that topic. The All tab continues to show the full day.\n
