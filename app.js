@@ -1,38 +1,16 @@
-let data;const $=s=>document.querySelector(s);fetch('data.json').then(r=>r.json()).then(d=>{data=d;$('#route').textContent=d.route;renderDays();renderCulture();renderFood();renderMap()});let filter='all';
+let data;const $=s=>document.querySelector(s);fetch('data.json').then(r=>r.json()).then(d=>{data=d;$('#route').textContent=d.route;renderDays();renderMap()});
 function getSection(d,words){return d.sections.find(s=>words.some(w=>s.label.includes(w)))}
-function dayCategory(d,i){
- const transport=getSection(d,['跨城移動與交通','機場交通','交通備選']);
- const t=transport?.text||'';
- const previous=i>0?data.days[i-1]:null;
- const lodgingChange=!!previous&&previous.city!==d.city;
- const excursion=/一日遊|前往\s*(Modena|Sirmione|Brescia|Sulzano|Iseo)|Burano|Torcello|Murano|Sant'Apollinare in Classe/i.test((d.theme||'')+' '+(getSection(d,['今日重點'])?.text||''));
- const intercity=!!transport&&!/無跨城移動/.test(t)&&!/市內步行|市內地鐵|市內交通/.test(t);
- return {train:lodgingChange||excursion||intercity,culture:d.sections.some(s=>s.label==='歷史背景、藝術與建築特色'),food:d.sections.some(s=>s.label==='值得嘗試'||s.label==='飲食文化')};
-}
-function renderDays(){const q=$('#search').value.toLowerCase();$('#days').innerHTML=data.days.map((d,i)=>({d,i})).filter(({d,i})=>{
- const txt=JSON.stringify(d).toLowerCase();const cat=dayCategory(d,i);
- return txt.includes(q)&&(filter==='all'||cat[filter]);
- }).map(({d,i})=>{
- let excerpt='';
- if(filter==='train')excerpt=getSection(d,['跨城移動與交通','機場交通','交通備選'])?.text||d.theme;
- else if(filter==='culture')excerpt=getSection(d,['歷史背景、藝術與建築特色'])?.text||'本日沒有獨立的文化介紹。';
- else if(filter==='food')excerpt=[getSection(d,['值得嘗試'])?.text,getSection(d,['飲食文化'])?.text].filter(Boolean).join(' ');
- else excerpt=d.theme||d.heading;
- return `<button class="day-card" data-day="${i}"><div class="day-top"><span>DAY ${String(i+1).padStart(2,'0')}</span><span>${d.date} · ${d.weekday}</span></div><h3>${d.city} ${d.city_en}</h3><p>${excerpt}</p><span class="tag">${filter==='train'?'交通與移動':filter==='culture'?'文化參觀':filter==='food'?'地方飲食':'查看當日內容'}</span></button>`;
- }).join('')||'<p>找不到符合的行程。</p>';document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>openDay(+b.dataset.day,filter))}
-$('#search').addEventListener('input',renderDays);document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;renderDays()});function openDay(i,mode=filter){
+function renderDays(){const q=$('#search').value.toLowerCase();$('#days').innerHTML=data.days.map((d,i)=>({d,i})).filter(({d})=>JSON.stringify(d).toLowerCase().includes(q)).map(({d,i})=>{
+ const excerpt=d.theme||d.heading||'';
+ const labels=d.sections.map(s=>s.label).filter(x=>x!=='歷史背景、藝術與建築特色'&&x!=='值得嘗試'&&x!=='飲食文化');
+ return `<button class="day-card" data-day="${i}"><div class="day-top"><span>DAY ${String(i+1).padStart(2,'0')}</span><span>${d.date} · ${d.weekday}</span></div><h3>${d.city} ${d.city_en}</h3><p>${excerpt}</p><span class="tag">${labels.slice(0,3).join(' · ')||'查看當日完整行程'}</span></button>`;
+ }).join('')||'<p>找不到符合的行程。</p>';document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>openDay(+b.dataset.day))}
+$('#search').addEventListener('input',renderDays);
+function openDay(i){
  let d=data.days[i];
- const allowed={
-  all:null,
-  train:['跨城移動與交通','機場交通','交通備選'],
-  culture:['歷史背景、藝術與建築特色'],
-  food:['值得嘗試','飲食文化']
- };
- const selected=allowed[mode]===null?d.sections:d.sections.filter(s=>allowed[mode]?.includes(s.label));
- const title={all:'當日完整行程',train:'交通與移動',culture:'歷史、藝術與建築',food:'地方飲食文化'}[mode]||'當日行程';
- const body=selected.length?selected.map(s=>`<div class=\"detail\"><b>${s.label}</b><p>${s.text}</p></div>`).join(''):`<p>原始行程資料沒有提供本日獨立的「${title}」內容。</p>`;
+ const body=d.sections.length?d.sections.map(s=>`<div class="detail"><b>${s.label}</b><p>${s.text}</p></div>`).join(''):'<p>目前沒有當日詳細內容。</p>';
  const hours=openingInfo[i]||[];
- const hoursHtml=mode==='food'||mode==='train'?'':`<section class="detail opening-hours"><b>當日景點官方開放時間</b>${hours.length?hours.map(h=>`<p><strong>${h.name}</strong><br>${h.hours}<br>${h.url?`<a href="${h.url}" target="_blank" rel="noopener">官方開放時間／票務公告</a>`:''}</p>`).join(''):'<p>本日行程以戶外街區、廣場或自然景觀為主，沒有需要依固定入場時段安排的付費景點。</p>'}<p class="hours-note">以上為截至 2027/1/1 官方網站目前公布的常態時段或最新可查資訊；2027 年 9 月個別日期的特別開放、活動封閉及預約時段仍可能調整，請以官方日曆為準。</p></section>`;
+ const hoursHtml=`<section class="detail opening-hours"><b>當日景點官方開放時間</b>${hours.length?hours.map(h=>`<p><strong>${h.name}</strong><br>${h.hours}<br>${h.url?`<a href="${h.url}" target="_blank" rel="noopener">官方開放時間／票務公告</a>`:''}</p>`).join(''):'<p>本日行程以戶外街區、廣場或自然景觀為主，沒有需要依固定入場時段安排的付費景點。</p>'}<p class="hours-note">以上為目前可查的常態資訊；2027 年 9 月個別日期的特別開放、活動封閉及預約時段仍可能調整，請以官方日曆為準。</p></section>`;
  const movementPlans={
   2:{mode:'火車（首選）',why:'都靈至熱那亞有多班直達或少轉乘列車；不建議搭長途巴士，火車較適合市中心到市中心。',from:'Torino Porta Nuova 或 Torino Porta Susa',to:'Genova Piazza Principe（較方便舊港與老城）或 Genova Brignole（較方便東側市區）',links:[['Trenitalia 官方查詢／訂票','https://www.trenitalia.com/en.html'],['Italo 官方查詢／訂票','https://www.italotreno.com/en']]},
   4:{mode:'區域火車（首選）',why:'熱那亞至卡莫利距離短，搭區域列車最直接；選擇與住宿位置相符的熱那亞出發站。',from:'Genova Brignole 或 Genova Piazza Principe',to:'Camogli-San Fruttuoso',links:[['Trenitalia 官方查詢／訂票','https://www.trenitalia.com/en.html']]},
@@ -52,64 +30,11 @@ $('#search').addEventListener('input',renderDays);document.querySelectorAll('[da
   23:{mode:'區域火車（首選）',why:'貝加莫至米蘭中央車站有頻繁區域列車，直達且不必預約指定座位；抵達 Milano Centrale 後再依住宿位置轉乘地鐵。',from:'Bergamo',to:'Milano Centrale',links:[['Trenord 官方查詢／訂票','https://www.trenord.it/en/tickets/']]},
   25:{mode:'Malpensa Express（首選）',why:'返程航班從 MXP T1 起飛，建議由 Milano Centrale 搭 Malpensa Express 直達 T1，避免公路交通不確定性。以航班起飛前約 3 小時抵達機場為目標，另留市區到車站的緩衝。',from:'Milano Centrale',to:'Milano Malpensa Airport Terminal 1',links:[['Malpensa Express 官方時刻與購票','https://www.malpensaexpress.it/en/'],['Trenord 官方查詢／訂票','https://www.trenord.it/en/tickets/']]}
  };
- const plan=mode==='train'?movementPlans[i]:null;
- const trainHtml=plan?`<section class="detail movement-plan"><b>建議移動方式：${plan.mode}</b><p>${plan.why}</p><p><strong>上車地點：</strong>${plan.from}</p><p><strong>下車地點：</strong>${plan.to}</p><p><strong>建議搭乘流程：</strong>${plan.steps||'依官方查詢結果選擇直達或轉乘較少的班次。'}</p><p><strong>官方查詢／訂票：</strong></p><ul>${plan.links.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')}</ul>${plan.caution?`<p><strong>特別注意：</strong>${plan.caution}</p>`:''}<p class="hours-note">目前提供的是路線規劃與官方訂票入口，不代表 2027/9 班次已開放預訂。實際車次、月台、轉乘站及公車／船班停靠站，請以出發日官方查詢結果為準。</p></section>`:mode==='train'?`<section class="detail movement-plan"><b>本日不是跨城移動日</b><p>此日原行程沒有安排跨城交通。請以市內步行或當地大眾運輸為主，不需要查看景點開放時間。</p></section>`:'';
- $('#modal-content').innerHTML=`<p class=\"eyebrow\">${d.date} · ${d.weekday} · DAY ${String(i+1).padStart(2,'0')}</p><h2>${d.city} ${d.city_en}</h2><p class=\"topic-label\">${title}</p>${body}${mode==='train'?trainHtml:hoursHtml}`;
+ const plan=movementPlans[i];
+ const trainHtml=plan?`<section class="detail movement-plan"><b>建議移動方式：${plan.mode}</b><p>${plan.why}</p><p><strong>上車地點：</strong>${plan.from}</p><p><strong>下車地點：</strong>${plan.to}</p><p><strong>建議搭乘流程：</strong>${plan.steps||'依官方查詢結果選擇直達或轉乘較少的班次。'}</p><p><strong>官方查詢／訂票：</strong></p><ul>${plan.links.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')}</ul>${plan.caution?`<p><strong>特別注意：</strong>${plan.caution}</p>`:''}<p class="hours-note">目前提供的是路線規劃與官方訂票入口，不代表 2027/9 班次已開放預訂。實際車次、月台、轉乘站及公車／船班停靠站，請以出發日官方查詢結果為準。</p></section>`:'';
+ $('#modal-content').innerHTML=`<p class=\"eyebrow\">${d.date} · ${d.weekday} · DAY ${String(i+1).padStart(2,'0')}</p><h2>${d.city} ${d.city_en}</h2>${body}${plan?trainHtml:''}${hoursHtml}`;
  $('#modal').classList.add('open');$('#modal').setAttribute('aria-hidden','false');
-}$('#close').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};function closeModal(){$('#modal').classList.remove('open');$('#modal').setAttribute('aria-hidden','true')}function renderCulture(){
- // 文化頁只讀取明確標示「歷史背景、藝術與建築特色」的段落。
- // 不使用體驗重點、今日重點、飲食文化或交通段落作為備援內容。
- const cities=new Map();
- data.days.forEach((d,i)=>{
-  const sections=d.sections.filter(s=>s.label==='歷史背景、藝術與建築特色');
-  if(!sections.length)return;
-  if(!cities.has(d.city))cities.set(d.city,{en:d.city_en,texts:[],days:[]});
-  const city=cities.get(d.city);
-  city.days.push(i);
-  sections.forEach(s=>{
-   const value=(s.text||'').trim();
-   if(value&&!city.texts.some(x=>x.toLocaleLowerCase()===value.toLocaleLowerCase()))city.texts.push(value);
-  });
- });
- $('#culture-list').innerHTML=[...cities].map(([name,v],i)=>{
-  const preview=v.texts.join(' ').slice(0,112);
-  return `<article class="city-card"><h3>${name}</h3><p>${v.en}</p><p>${preview}${preview.length>=112?'…':''}</p><button class="culture-more" type="button" data-culture-city="${i}">閱讀歷史、藝術與建築介紹</button></article>`;
- }).join('')||'<p>目前行程資料沒有明確標示的歷史、藝術與建築介紹。</p>';
- [...cities].forEach(([name,v],i)=>{
-  const button=document.querySelector(`#culture-list [data-culture-city="${i}"]`);
-  if(button)button.onclick=()=>openCultureCity(name,v);
- });
-}
-function openCultureCity(name,v){
- $('#modal-content').innerHTML=`<p class="eyebrow">城市文化</p><h2>${name} ${v.en}</h2>${v.texts.map(t=>`<div class="detail"><b>歷史背景、藝術與建築特色</b><p>${t}</p></div>`).join('')}`;
- $('#modal').classList.add('open');$('#modal').setAttribute('aria-hidden','false');
-}
-function renderFood(){
- // 僅彙整原始資料中明確標示為「值得嘗試」及「飲食文化」的段落，
- // 不再用整個城市最後一天的內容覆蓋前面資料，也不把交通／景點文字帶入飲食頁。
- const cities=new Map();
- data.days.forEach((d,i)=>{
-  const foodSections=d.sections.filter(s=>s.label==='值得嘗試'||s.label==='飲食文化');
-  if(!foodSections.length)return;
-  if(!cities.has(d.city))cities.set(d.city,{en:d.city_en,foods:[],culture:[],days:[]});
-  const city=cities.get(d.city);
-  city.days.push(i);
-  foodSections.forEach(s=>{
-   const value=(s.text||'').trim();
-   if(!value)return;
-   const target=s.label==='值得嘗試'?city.foods:city.culture;
-   if(!target.some(x=>x.toLocaleLowerCase()===value.toLocaleLowerCase()))target.push(value);
-  });
- });
- $('#food-list').innerHTML=[...cities].map(([name,v])=>{
-  const food=v.foods.length?v.foods.map(x=>`<p>${x}</p>`).join(''):'<p>原行程未提供代表料理資料。</p>';
-  const culture=v.culture.length?v.culture.map(x=>`<p>${x}</p>`).join(''):'<p>原行程未提供飲食文化介紹。</p>';
-  return `<article class="food-card"><h3>${name} <small>${v.en}</small></h3><section class="food-card-section"><b>代表料理</b>${food}</section><section class="food-card-section"><b>飲食文化</b>${culture}</section><a href="#itinerary" data-day="${v.days[0]}">查看對應行程</a></article>`;
- }).join('')||'<p>目前行程資料沒有可顯示的飲食文化內容。</p>';
- document.querySelectorAll('#food-list [data-day]').forEach(b=>b.onclick=e=>{e.preventDefault();openDay(+b.dataset.day,'food')});
-}
-
-
+}$('#close').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};function closeModal(){$('#modal').classList.remove('open');$('#modal').setAttribute('aria-hidden','true')}
 // 官方景點開放時間：依行程每日景點整理。時段以官方目前公布常態資訊為準，出發日期的特別公告以連結日曆為準。
 const openingInfo={
 0:[{name:'都靈王宮／Musei Reali（9/1 抵達日若有時間）',hours:'週四至週二 09:00–19:00；週三休館。最後入場時間依各展區規定。',url:'https://museireali.cultura.gov.it/en/' }],
