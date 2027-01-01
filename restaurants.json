@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Indegno la crescentina 2.0",
+    "category": "local",
+    "type": "波隆那街頭小吃",
+    "rating": "4.5",
+    "reviews": "496",
+    "price": "€1–10",
+    "address": "Via S. Vitale, 62b, 40125 Bologna BO, 義大利",
+    "note": "以 Crescentina 炸麵餅為主的外帶小吃店，可留意傳統與創意夾餡。",
+    "url": "https://maps.app.goo.gl/tgnt6KwYJeBgsdj46"
+  },
+  {
+    "name": "Gusto Chengdu",
+    "category": "other",
+    "type": "四川料理",
+    "rating": "4.3",
+    "reviews": "1,547",
+    "price": "€20–30",
+    "address": "V. de' Giudei, 6f, 40126 Bologna BO, 義大利",
+    "note": "四川家常料理，適合想換換口味或多人分享的一餐。",
+    "url": "https://maps.app.goo.gl/hCYHLU6uQ7NZv5fE8"
+  },
+  {
+    "name": "Mò Mortadella Lab",
+    "category": "local",
+    "type": "Mortadella 三明治",
+    "rating": "4.8",
+    "reviews": "6,557",
+    "price": "€1–10",
+    "address": "Via Volturno, 7/a, 40121 Bologna BO, 義大利",
+    "note": "以 Bologna Mortadella 為主角的三明治，適合快速午餐。",
+    "url": "https://maps.app.goo.gl/ZUZW57oLFtDmj7XS8"
+  },
+  {
+    "name": "Ragù",
+    "category": "pasta",
+    "type": "義大利麵與外帶餐點",
+    "rating": "4.6",
+    "reviews": "2,051",
+    "price": "€10–20",
+    "address": "Via Goito, 9b, 40126 Bologna BO, 義大利",
+    "note": "可優先留意店名所指的肉醬料理與義大利麵。",
+    "url": "https://maps.app.goo.gl/9CtenVEVahpX14ou7"
+  },
+  {
+    "name": "Pasta Fresca Naldi",
+    "category": "pasta",
+    "type": "新鮮手工義大利麵",
+    "rating": "4.6",
+    "reviews": "2,415",
+    "price": "€10–20",
+    "address": "Via del Pratello, 69/c, 40122 Bologna BO, 義大利",
+    "note": "手工新鮮義大利麵店，適合安排一餐品嘗地方麵食。",
+    "url": "https://maps.app.goo.gl/2r6dcDFUKWVekMaeA"
+  },
+  {
+    "name": "Osteria Al 15",
+    "category": "pasta",
+    "type": "傳統義大利餐館",
+    "rating": "4.4",
+    "reviews": "2,790",
+    "price": "€20–30",
+    "address": "Via Mirasole, 13, 40124 Bologna BO, 義大利",
+    "note": "傳統餐館型態，適合安排坐下來吃的一頓晚餐；截圖顯示僅內用。",
+    "url": "https://maps.app.goo.gl/xTkEkcUiwiFwkCbUA"
+  },
+  {
+    "name": "Cremeria D'Azeglio",
+    "category": "dessert",
+    "type": "義式冰淇淋",
+    "rating": "4.6",
+    "reviews": "944",
+    "price": "截圖未顯示",
+    "address": "Via d'Azeglio, 75c, 40123 Bologna BO, 義大利",
+    "note": "冰淇淋店，可作為散步途中甜點；價格以現場菜單為準。",
+    "url": "https://maps.app.goo.gl/PTVo3UtvmiJH5sYB8"
+  },
+  {
+    "name": "Ca' Pelletti Bologna Altabella",
+    "category": "pasta",
+    "type": "艾米利亞－羅馬涅地方料理",
+    "rating": "4.3",
+    "reviews": "3,514",
+    "price": "€10–20",
+    "address": "Via Altabella, 15c, 40125 Bologna BO, 義大利",
+    "note": "可留意 Cappelletti、Lasagne、Tagliatelle 等地方麵食與 Romagna 風味。",
+    "url": "https://maps.app.goo.gl/f7XYJxAdzahrzEHF8"
+  }
+]
