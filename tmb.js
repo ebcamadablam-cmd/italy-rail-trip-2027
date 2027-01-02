@@ -97,12 +97,12 @@ const transportForDay = {
     links: [['Chamonix 交通資訊', 'https://en.chamonix.com/usual-information-services/transports']]
   },
   12: {
-    title: 'Montroc 火車與 Flégère 纜車',
+    title: 'Chamonix 出發：Lac Blanc 單日健行與交通接駁',
     items: [
-      '從 Chamonix 搭 Mont-Blanc Express 至 Montroc，再步行前往 Lacs des Chéserys、Lac Blanc 與 Flégère。',
-      '回程可由 Flégère 搭纜車下至 Les Praz，再搭巴士或火車返回 Chamonix；需依當日纜車營運時間安排抵達時間。'
+      '從 Chamonix 住宿地點搭 Mont-Blanc Express 至 Montroc，步行接往 Tré-le-Champ，依指定 AllTrails 路線走 TMB Stage 10：經鐵梯段、Tête aux Vents、Lacs des Chéserys 抵達 Lac Blanc，再續行至 Refuge de la Flégère。',
+      '由 Flégère 搭纜車下至 Les Praz，再搭巴士或火車返回 Chamonix。健行段是 Tré-le-Champ 至 Flégère 的單向路線，靠山谷交通完成當日往返，不是從 Lac Blanc 原路折返。請確認 2027 火車、纜車及巴士班次，尤其 Flégère 末班纜車。'
     ],
-    links: [['Chamonix 交通與火車資訊', 'https://en.chamonix.com/usual-information-services/transports']]
+    links: [['Chamonix 官方交通資訊', 'https://en.chamonix.com/usual-information-services/transports'], ['AllTrails：L’Index – Lac Blanc', 'https://www.alltrails.com/explore/trail/france/haute-savoie/l-index-lac-blanc-2?u=m&sh=0591xp']]
   },
   13: {
     title: '南針峰纜車',
@@ -170,9 +170,9 @@ const transportUseCases = {
     { type: '天候不佳撤退', detail: '若在 Flégère 一帶需提早下山，先確認纜車是否運行；纜車停駛時依步道安全狀況下行至 Les Praz，再接巴士或火車。' }
   ],
   12: [
-    { type: '節省步行距離', detail: '由 Flégère 搭纜車下至 Les Praz，再搭巴士或火車返回 Chamonix，可省去下行步道。' },
-    { type: '節省爬升', detail: 'Mont-Blanc Express 可由 Chamonix 前往 Montroc，省去從 Chamonix 山谷底部走到起點的接近距離；Lac Blanc 一帶的主要爬升仍須自行完成。' },
-    { type: '天候不佳撤退', detail: 'Montroc 火車及 Les Praz 巴士／火車是山谷交通備案；高山區域能見度或雷雨惡化時，應及早折返，不要把纜車視為保證運行的撤退方式。' }
+    { type: '節省步行距離', detail: 'Mont-Blanc Express 接駁至 Montroc，避免從 Chamonix 徒步走到 Tré-le-Champ；Flégère 纜車下至 Les Praz，省去整段下山步行。' },
+    { type: '節省爬升', detail: '火車只負責山谷接駁，不會減少 Tré-le-Champ 至 Tête aux Vents、Lac Blanc 的主要爬升；這段約 972 m 爬升仍須自行完成（以路線資料為參考）。' },
+    { type: '天候不佳撤退', detail: '若出發前天候不佳，取消高山路線；若途中惡化，依現場步道與指標評估由最近安全路徑下降。不可假設 Flégère 纜車在強風或惡劣天候下仍運行，並須預先確認火車、巴士末班時間。' }
   ],
   13: [
     { type: '節省步行距離', detail: '南針峰纜車往返觀景設施，並非 TMB 徒步路段的縮短方案。' },

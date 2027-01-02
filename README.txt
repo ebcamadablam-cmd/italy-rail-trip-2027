@@ -23,3 +23,5 @@ Camping regulations and fines are reproduced from the user's supplied notes and 
 
 
 本次修正：移除獨立的「8/17 日內瓦機場至 Chamonix 交通」區塊及其導覽連結；交通、住宿與採買資訊只保留在「出發與行前準備」的 8/17／8/18 行程卡片中。
+
+Day 12 已改用使用者最新提供的 AllTrails「L’Index - Lac Blanc」路線。舊的 Tré-le-Champ 至 Flégère 路線已從 Day 12 移除。距離與爬升數據不沿用舊路線數值，請以新 AllTrails 頁面為準。
