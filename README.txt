@@ -1,27 +1,10 @@
-TMB 2027 GitHub Pages update
+TMB 2027 網站更新：出發準備與每日健行版面精修
 
-Upload these six files to the repository root and replace files with the same names:
-index.html
-tmb.html
-tmb.css
-tmb.js
-tmb.json
-README.txt
+本次修改：
+1. 出發與行前準備改為單欄卡片，避免不同高度內容互相撐高，產生大面積空白。
+2. 統一兩個區塊的左右留白、標題字級、內文行距與卡片間距。
+3. 行前準備卡片增加內文可讀性，交通連結更清楚。
+4. 每日健行卡片維持桌面雙欄、手機單欄，並調整標題與數據字級。
+5. 保留既有行程資料、交通備案、露營資訊及 Day 12 L’Index－Lac Blanc 路線。
 
-Changes:
-- Added Google Maps search links for each listed campsite / accommodation option from Day 1 to Day 10.
-- Added a dedicated TMB camping rules section covering France, Italy and Switzerland.
-- Marked the French June 1–September 30, 2027 route-wide wild-camping ban as a planned change requiring official confirmation.
-- Kept the user's 2026 rule notes distinct from the planned 2027 change.
-
-Google Maps links use Google Maps search URLs for named places where no existing short link was supplied. Confirm the exact pin and campsite operating status before travel.
-Camping regulations and fines are reproduced from the user's supplied notes and have not been independently verified in this update.
-
-本版補入 2027/8/17 GVA 至 Chamonix 的機場直達定期巴士，以及 Chamonix 至 Les Houches 接駁與 carte d’hôte 變更說明。2026 班次與價格為參考，2027 需重新確認。
-
-本次補正：8/17 當晚住宿確認為 Chamonix；移除共乘接駁與私人接送，只保留 GVA 至 Chamonix 直達定期巴士，已移除火車備案。明確註明 GVA–Chamonix 巴士走 A40／阿爾維山谷，不經白朗峰隧道；8/18 在 Chamonix 採買瓦斯罐與行動糧，8/19 再搭 1 號巴士前往 Les Houches。
-
-
-本次修正：移除獨立的「8/17 日內瓦機場至 Chamonix 交通」區塊及其導覽連結；交通、住宿與採買資訊只保留在「出發與行前準備」的 8/17／8/18 行程卡片中。
-
-Day 12 已改用使用者最新提供的 AllTrails「L’Index - Lac Blanc」路線。舊的 Tré-le-Champ 至 Flégère 路線已從 Day 12 移除。距離與爬升數據不沿用舊路線數值，請以新 AllTrails 頁面為準。
+更新方式：將六個檔案覆蓋 GitHub 專案根目錄同名檔案。
